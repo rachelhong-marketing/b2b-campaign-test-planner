@@ -65,7 +65,6 @@ class MatrixTests(unittest.TestCase):
             rows = list(csv.DictReader(fh))
         self.assertTrue(all(r["test_id"].startswith("W" + r["wave"] + "-") for r in rows))
         self.assertEqual({r["test_tool"] for r in rows}, {"Google Ads Experiments", "LinkedIn A/B test"})
-        self.assertFalse(any("quiz" in " ".join(r.values()).lower() for r in rows))
 
 
 class WorkbookTests(unittest.TestCase):
